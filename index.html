@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Fire Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body class="state-disconnected">
+    <div id="app-container">
+        <main id="monitor-panel">
+            <header>
+                <div id="status-title">CONNECTING</div>
+                <div id="status-subtitle">Attempting to establish connection...</div>
+            </header>
+            <div id="status-visual">
+                <div id="icon-container">
+                    <svg id="icon-normal" class="status-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg id="icon-alert" class="status-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 6 8 6 14C6 17.3137 8.68629 20 12 20C15.3137 20 18 17.3137 18 14C18 8 12 2 12 2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+                    <svg id="icon-muted" class="status-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 1L23 23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+            </div>
+            <div id="alert-list-container"></div>
+        </main>
+        <aside id="control-panel">
+            <div class="control-card" id="silence-card">
+                <h3>SYSTEM ACTIONS</h3>
+                <div id="action-buttons-container">
+                    <button id="silence-button" class="action-button" disabled>Silence / Reset</button>
+                    <button id="test-alert-button" class="action-button secondary">Test Alert</button>
+                </div>
+                <div id="mute-gauge" class="hidden">
+                    <svg viewBox="0 0 36 36" class="gauge-svg">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="mute-progress-ring" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text id="mute-countdown-text" class="gauge-text" x="50%" y="50%"></text>
+                    </svg>
+                    <div class="gauge-label">MUTED</div>
+                </div>
+            </div>
+            <div class="control-card" id="floor-management">
+                <h3>FLOOR MANAGEMENT</h3>
+                <div id="floor-list"></div>
+                <form id="add-floor-form">
+                    <input type="number" id="new-floor-pin" placeholder="GPIO Pin" required min="0">
+                    <input type="text" id="new-floor-label" placeholder="Floor Label" required maxlength="31">
+                    <button type="submit">Add Floor</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
